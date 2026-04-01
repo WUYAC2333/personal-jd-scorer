@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.env.*
+*.egg-info/
+dist/
+build/
+
+# IDE / local
+.claude/
+.idea/
+.vscode/
+*.local.json
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 本地 JD 数据与服务（不入库；需要时请从模板或文档自行配置）
+JD_data/
+
+# 个人/面试笔记（不入库）
+面试4*.json
+面试4*.md
+0322-JD清洗合并.ipynb
+
+# OS
+.DS_Store
+Thumbs.db

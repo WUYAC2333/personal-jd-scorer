@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local/jd_structured.schema.json",
+  "title": "StructuredJD",
+  "type": "object",
+  "required": [
+    "raw_jd_text",
+    "normalized_text",
+    "company_meta",
+    "noise_blocks",
+    "parse_confidence",
+    "parse_notes"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "raw_jd_text": { "type": "string", "description": "原始 JD，结构化失败可回退" },
+    "normalized_text": { "type": "string", "description": "预清洗后 canonical 文本；source_span 均相对此串" },
+    "title": { "type": ["string", "null"] },
+    "title_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "location": { "type": ["string", "null"] },
+    "location_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "salary_raw": { "type": ["string", "null"] },
+    "salary_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "experience_raw": { "type": ["string", "null"] },
+    "experience_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "education_raw": { "type": ["string", "null"] },
+    "education_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "company_meta": {
+      "type": "object",
+      "properties": {
+        "funding": { "type": ["string", "null"] },
+        "scale": { "type": ["string", "null"] },
+        "industry": { "type": ["string", "null"] },
+        "raw_lines": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "company_meta_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "responsibilities": { "type": ["string", "null"] },
+    "responsibilities_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "requirements": { "type": ["string", "null"] },
+    "requirements_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "bonus": { "type": ["string", "null"] },
+    "bonus_source_span": { "$ref": "#/$defs/sourceSpan" },
+    "noise_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "text", "source_span"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["welfare", "hr_signature", "slogan", "duplicate_short", "other"]
+          },
+          "text": { "type": "string" },
+          "source_span": { "$ref": "#/$defs/sourceSpan" }
+        }
+      }
+    },
+    "parse_confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+    "parse_notes": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "sourceSpan": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "text_preview": { "type": "string" }
+      }
+    }
+  }
+}
